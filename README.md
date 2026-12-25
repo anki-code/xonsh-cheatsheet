@@ -5,7 +5,7 @@ Cheat sheet for the <a href="https://xon.sh">Xonsh shell</a> with copy-pastable 
 </p>
 
 <p align="center">
-If you like the cheatsheet click ⭐ on the repo and spread the word.
+If you like the cheatsheet, click ⭐ on the repo and spread the word.
 </p>
 
 [Full screen reading](https://github.com/anki-code/xonsh-cheatsheet/blob/main/README.md)
@@ -14,7 +14,7 @@ If you like the cheatsheet click ⭐ on the repo and spread the word.
 
 Xonsh is a Python-powered, cross-platform, Unix-gazing shell language and command prompt. The language is a superset of Python 3.6+ with additional shell primitives that you are used to from [Bash](https://www.gnu.org/software/bash/) and [IPython](https://ipython.org/). It works on all Python-compatible systems, including Linux, macOS, and Windows. The Xonsh shell is developed by a community of 300+ volunteers and the Xonsh philosophy based on the principle of cooperation.
 
-If you don't want to learn step by step jump to [demo examples](https://github.com/anki-code/xonsh-cheatsheet/blob/main/README.md#xonsh-basics).
+If you don't want to learn step by step, jump to [demo examples](https://github.com/anki-code/xonsh-cheatsheet/blob/main/README.md#xonsh-basics).
 
 # What does Xonsh mean?
 
@@ -22,7 +22,7 @@ The word "xonsh" comes from [conch](https://www.google.com/search?q=what+is+conc
 
 Over time the approach to replace a letter in the words to "x" and pronounce as short [`/k/`](https://dictionary.cambridge.org/pronunciation/english/k) when used with vowels (e.g. "xat" sounds like "cat" `[kæt]`) became the way to create unique names for xonsh related solutions e.g. [xontrib](https://xon.sh/tutorial_xontrib.html#overview), [xonfig](https://xon.sh/aliases.html#xonfig), [xunter](https://github.com/anki-code/xunter). Adding "x" in the beginning is also the way to create xonsh-related name e.g. [xpip](https://xon.sh/aliases.html#xpip).
 
-Fun fact: when you run Xonsh on *nix in the home directory the default prompt looks like `user@host ~ @` - it's a nice visual metaphor of snail (`~`) that lives in the conch (`@`) and the conch is the home for snail.
+Fun fact: when you run Xonsh on *nix in the home directory, the default prompt looks like `user@host ~ @` - it's a nice visual metaphor of snail (`~`) that lives in the conch (`@`) and the conch is the home for snail.
 
 You can find more visuals around Xonsh in [xonsh-logo](https://github.com/anki-code/xonsh-logo) repository.
 
@@ -30,15 +30,15 @@ You can find more visuals around Xonsh in [xonsh-logo](https://github.com/anki-c
 
 ### The right way
 
-Before Xonsh 0.22.2 here was the section about installation. But now xonsh has [Xonsh Installation Guide](https://xon.sh/install.html) that is awesome start. Below we just have a talk about understanding the environment.
+Before Xonsh 0.22.2 here was the section about installation. But now xonsh has [Xonsh Installation Guide](https://xon.sh/install.html) that is an awesome start. Below we just have a talk about understanding the environment.
 
 ### Install Xonsh with package and environment management system
 
 Xonsh is a Python-based shell, and to run Xonsh you must have Python installed. The Python version and its packages can be installed and located anywhere: in the operating system directories, as part of a virtual environment, as part of the user directory, or as a virtual drive created temporarily behind the scenes by the Linux AppImage.
 
-The first thing you have to remember is that when you execute `import` or any other Python code during a Xonsh session, it will be executed in the Python environment that was used to run the current instance of Xonsh. Use the [`xcontext`](https://xon.sh/aliases.html#xcontext) builtin alias to check the Xonsh context.
+The first thing you have to remember is that when you execute `import` or any other Python code during a Xonsh session, it will be executed in the Python environment that was used to run the current instance of Xonsh. Use the [`xcontext`](https://xon.sh/aliases.html#xcontext) built-in alias to check the Xonsh context.
 
-In other words, you can activate a virtual environment during a xonsh session (using mamba, conda, [rye](https://github.com/xonsh/xonsh/discussions/5290), pyenv, pipx) but the current session will continue to use packages from the environment that was used to run Xonsh. And if you want to run Xonsh with the packages from the currently activated virtual environment you have to install Xonsh in that environment and run it directly. Keep in mind current `$PATH` and as result `which xonsh` when running something.
+In other words, you can activate a virtual environment during a xonsh session (using mamba, conda, [rye](https://github.com/xonsh/xonsh/discussions/5290), pyenv, pipx) but the current session will continue to use packages from the environment that was used to run Xonsh. And if you want to run Xonsh with the packages from the currently activated virtual environment, you have to install Xonsh in that environment and run it directly. Keep in mind current `$PATH` and as result `which xonsh` when running something.
 
 Thus the second thing you should remember is that when you run xonsh in a virtual environment it will try to load [xonsh RC files](https://xon.sh/xonshrc.html#run-control-file) (i.e. `~/.xonshrc`) and because the virtual environment is different from the environment you ordinarily use, the loading of the RC file will tend to fail because of the lack of the appropriate set of packages. When you write your `~/.xonshrc` it's good practice to check the existing external dependencies before loading them. See also [xontrib-rc-awesome](https://github.com/anki-code/xontrib-rc-awesome).
 
@@ -86,7 +86,7 @@ which xonsh
 # Run xonsh from the `base` environment
 xonsh
 ```
-How to work and understand the environments in conda:
+How to work with and understand the environments in conda:
 ```xsh
 # `xpip` is used to install packages to the current xonsh session location (now it's `base` environment)
 xpip install ujson  
@@ -118,7 +118,7 @@ xcontext
 # python: /Users/username/miniconda3/envs/py310/bin/python # `which python`: `py310` environment
 # pip: /Users/username/miniconda3/envs/py310/bin/pip  # `which pip`: `py310` environment
 
-# Run xonsh that installed in `py310` environment from xonsh session run in `base` environment
+# Run xonsh that was installed in `py310` environment from xonsh session run in `base` environment
 xonsh
 conda activate py310
 # Now xonsh session is in `py310` environment and the current environment is also `py310`
@@ -145,7 +145,7 @@ $PATH.append('/opt/homebrew/opt/coreutils/libexec/gnubin')  # add to ~/.xonshrc
 
 #### How to understand the xonsh location
 
-Which xonsh and which Python used to run the **current** xonsh session:
+Which xonsh and which Python are used to run the **current** xonsh session:
 
 ```xsh
 import sys
@@ -283,14 +283,14 @@ Looks nice? [Install xonsh](#install-xonsh)!
 
 The first thing you should remember is that the shell commands are not the calls of another shell (i.e. bash). Xonsh has its own parser implementation for subprocess commands, and this is why a command like `echo {1..5} \;` (brace expansion and escape characters in bash) won't work. Most sh-shell features [can be replaced](https://xon.sh/bash_to_xsh.html) by sane Python alternatives. For example, the earlier command could be expressed as `echo @(range(1,6)) ';'`.
 
-If you think that only xonsh has the sh-uncompatible elements in its parser, you are mistaken. If we compare Bash and Zsh we will find that `pip install package[subpackage]` command will work in Bash but in Zsh the error will be raised because Zsh has a special meaning for square braces. It's normal to have an evolution in the syntax and features. 
+If you think that only xonsh has the sh-incompatible elements in its parser, you are mistaken. If we compare Bash and Zsh, we will find that `pip install package[subpackage]` command will work in Bash but in Zsh the error will be raised because Zsh has a special meaning for square braces. It's normal to have an evolution in the syntax and features. 
 
 Be calm and accept the sane and self-consistent Python-driven mindset.
 
 *Note:*
 
 * *Most novices try to copy and paste sh-lang commands that contain special characters and get syntax errors in xonsh. If you want to run environment agnostic sh-lang's commands that you copy from the internet just use the macro call in xonsh `bash -c! echo {123}` or use [xontrib-sh](https://github.com/anki-code/xontrib-sh) to run context-free bash commands in xonsh by adding `! ` at the beginning of the command.*
-* *We highly recommend to taking a look at the section [Install xonsh with package and environment management system](#install-xonsh-with-package-and-environment-management-system).*
+* *We highly recommend taking a look at the section [Install xonsh with package and environment management system](#install-xonsh-with-package-and-environment-management-system).*
 
 
 ### 2. [Strings and arguments in shell commands](https://xon.sh/tutorial_subproc_strings.html)
@@ -389,7 +389,7 @@ You should clearly understand the difference:
 
 ### 3. The process substitution operator `$()` returns output with [universal new lines](https://www.python.org/dev/peps/pep-0278/)
 
-In sh-compatible shells, the [process substitution operator](https://en.wikipedia.org/wiki/Process_substitution) `$()` executes the command and then splits the output and uses those parts as arguments. The command `echo $(echo -e "1 2\n3")` will have three distinct arguments, `1`, `2` and `3` that will passed to the first `echo`.
+In sh-compatible shells, the [process substitution operator](https://en.wikipedia.org/wiki/Process_substitution) `$()` executes the command and then splits the output and uses those parts as arguments. The command `echo $(echo -e "1 2\n3")` will have three distinct arguments, `1`, `2` and `3` that will be passed to the first `echo`.
 
 In xonsh shell the `$()` operator is smarter (xonsh >= 0.17.0):
 * Return the line if it's single line e.g. `$(whoami)` will return `'user'`.
@@ -403,7 +403,7 @@ In xonsh shell the `$()` operator is smarter (xonsh >= 0.17.0):
     showcmd echo @$(echo "1\n2 3\n4")
     # ['echo', '1', '2', '3', '4']
     ```
-* *To transform the output you can use python substitution e.g. use [splitlines](https://docs.python.org/3/library/stdtypes.html#str.splitlines):*
+* *To transform the output, you can use python substitution e.g. use [splitlines](https://docs.python.org/3/library/stdtypes.html#str.splitlines):*
     ```python
     showcmd echo @($(echo "1\n2 3\n4").splitlines())  # the first echo will get three arguments: "1", "2 3", "4"
     # ['echo', '1', '2 3', '4']
@@ -411,7 +411,7 @@ In xonsh shell the `$()` operator is smarter (xonsh >= 0.17.0):
 
 ### 4. Threading
 
-Xonsh runs subprocess commands or callable aliases using threading prediction mechanism that simply called "threading" or "(un)threadable" words. This threading prediction was introduced to have an ability to capture any output from processes that are completely non interactive e.g. `echo` or `grep`. When you run `!(echo 1)` the `echo` process will be predicted as thredable and current terminal will be detached and stdout, stderr and everything will be captured. How to change the predicted threading value using `@thread` and `@unthread` aliases you can find below.
+Xonsh runs subprocess commands or callable aliases using threading prediction mechanism that simply called "threading" or "(un)threadable" words. This threading prediction was introduced to have an ability to capture any output from processes that are completely non-interactive, e.g. `echo` or `grep`. When you run `!(echo 1)` the `echo` process will be predicted as threadable and current terminal will be detached and stdout, stderr and everything will be captured. How to change the predicted threading value using `@thread` and `@unthread` aliases you can find below.
 
 # [Operators](https://xon.sh/tutorial.html#captured-subprocess-with-and)
 
@@ -421,9 +421,9 @@ Operators:
 
 * `$()` is to run processes and capture the stdout. Almost the same as in traditional shells.
 
-* `!()` is to run sync or async threadable (capturable) processes. The terminal is detached for the process in this mode to deliver non-blocking behavior. To block the process and wait for result use `.end()`, `.out`, `.rtn` and other attributes that forces getting the result.
+* `!()` is to run sync or async threadable (capturable) processes. The terminal is detached for the process in this mode to deliver non-blocking behavior. To block the process and wait for result, use `.end()`, `.out`, `.rtn` and other attributes that force getting the result.
 
-* `![]` is to run processes without any capturing but return CommandPipeline with base info: pid, return code, timinig, etc. This operator is working when you run plain commands e.g. just `echo hello`.
+* `![]` is to run processes without any capturing but return CommandPipeline with base info: pid, return code, timing, etc. This operator is working when you run plain commands e.g. just `echo hello`.
 
 * `$[]` is to run processes without any capturing and any catching the result. Use it for uncapturable processes (e.g. `vim`) if you want to stream output directly to the terminal and without any capturing.
 
@@ -436,7 +436,7 @@ worker1 = !(sleep 3)  # Non-blocking.
 echo 'Something is happening while worker1 is working.'
 if worker1.rtn == 0:  # Blocking. The `.rtn` attribute call has `.end()` under the hood.
     echo 'worker1 is done'
-# Note. There is issue with this case that will be fixed in xonsh > 0.19.0.
+# Note. There is an issue with this case that will be fixed in xonsh > 0.19.0.
 
 file = p'~/.xonshrc'
 if ![ls @(file)]:
@@ -445,7 +445,7 @@ if ![ls @(file)]:
 $[vim ~/.xonshrc]
 ```
 
-From tech side (most of the behavior is dictated by OS):
+From the tech side (most of the behavior is dictated by OS):
 
 | Operator           | Blocking | Capture stdout        | Capture stderr        | Attach TTY input | Attach TTY output      | Return                 |
 | ------------------ | -------- | --------------------- | --------------------- | ---------------- | ---------------------- | ---------------------- |
@@ -455,11 +455,11 @@ From tech side (most of the behavior is dictated by OS):
 | `$[]`              | yes      | strict no             | no                    | yes              | yes                    | `None`                 |
 
 Here:
-* Threadable (capturable) process is the process without any interaction with user. Note that if unthreadable process will run with detached terminal it will be suspended by OS automatically.
+* Threadable (capturable) process is the process without any interaction with user. Note that if unthreadable process runs with detached terminal, it will be suspended by OS automatically.
 * Capturing "strict no" means that stream will be passed to the main terminal from any place of calling.
 
 Note:
-* If you want to run interactive xonsh from bash script you need to have interactive shebang (i.e. `#!/bin/bash -i`) to avoid suspending by OS.
+* If you want to run interactive xonsh from bash script, you need to have interactive shebang (i.e. `#!/bin/bash -i`) to avoid suspending by OS.
 
 ### `$()` - capture and return output without printing stdout and stderr
 
@@ -494,7 +494,7 @@ $(ls /)
 
 ### `!()` - capture all and return object without printing stdout and stderr
 
-*Technical name of this operator: captured object or full capturing with non blocking mode. Python call: `__xonsh__.subproc_captured_object()`*
+*Technical name of this operator: captured object or full capturing with non-blocking mode. Python call: `__xonsh__.subproc_captured_object()`*
 
 Captures stdout and returns [CommandPipeline](https://xon.sh/api/procs/pipelines.html#xonsh.procs.pipelines.CommandPipeline). Truthy if successful (returncode == 0), compares to, iterates over lines of stdout:
   
@@ -524,7 +524,7 @@ for l in ret:
 
 ```
 
-Note! This is non blocking operator: no waiting for enging output. To get the output you need to convert an object to a string, invoke [`.end()`](https://github.com/xonsh/xonsh/blob/6d58fb5bf7c62fa5c56721b62f40b214f83822eb/xonsh/procs/pipelines.py#L450-L459), ask for `.rtn` or use the `.out` to force ending the process and read output from internal buffers:
+Note! This is a non-blocking operator: no waiting for engine output. To get the output, you need to convert an object to a string, invoke [`.end()`](https://github.com/xonsh/xonsh/blob/6d58fb5bf7c62fa5c56721b62f40b214f83822eb/xonsh/procs/pipelines.py#L450-L459), ask for `.rtn` or use `.out` to force ending the process and read output from internal buffers:
 
 ```xsh
 r = !(ls /)
@@ -546,7 +546,7 @@ print(r)             # r will be converted to str and the ending will be forced
 # ...
 ```
 
-Note! When you're using full capturing the stdout and stderr will be captured and there will be no terminal (tty) connected. You can use this operator only for non interactive tools running. If you will do `!(ls | fzf)` or `!(python -c "input()")` the executed command will be suspended by POSIX OS ([1](https://www.linusakesson.net/programming/tty/), [2](http://curiousthing.org/sigttin-sigttou-deep-dive-linux)) because the process is waiting for input in background. Use uncaptured operators for interactive tools and read the futher materials around unthreadable mode to do things right.
+Note! When you're using full capturing the stdout and stderr will be captured and there will be no terminal (tty) connected. You can use this operator only for non-interactive tools running. If you do `!(ls | fzf)` or `!(python -c "input()")`, the executed command will be suspended by POSIX OS ([1](https://www.linusakesson.net/programming/tty/), [2](http://curiousthing.org/sigttin-sigttou-deep-dive-linux)) because the process is waiting for input in background. Use uncaptured operators for interactive tools and read the further materials around unthreadable mode to do things right.
 
 ### `$[]` - not capturing (return `None`), print stdout and stderr
 
@@ -594,7 +594,7 @@ with @.env.swap(XONSH_CAPTURE_ALWAYS=True):
     r.returncode
     # 0
 ```
-Elegant checking the result of the command using walrus operator:
+Elegant checking the result of the command using the walrus operator:
 ```xsh
 if r := ![ls NO]:
     print(f'It works! Return code: {r.returncode}')
@@ -619,7 +619,7 @@ echo -n '!' | @(lambda args, stdin: 'Callable' + stdin.read())
 #Callable!
 ```
 
-### `@$()` - split output of the command by white spaces for arguments list
+### `@$()` - split output of the command by whitespace for arguments list
 
 *Technical name: captured inject output. API call: `__xonsh__.subproc_captured_inject()`*
 
@@ -699,7 +699,7 @@ $PATH.add(p"~/bin", front=True)                  # Insert path '~/bin' at front 
 $PATH.add(p"~/bin", front=False, replace=True))  # Insert path '~/bin' at end of $PATH list and replace existing entries
 ```
 
-Setup local paths by prepending to path via a loop in `.xonshrc`:
+Set up local paths by prepending to PATH via a loop in `.xonshrc`:
 ```python
 user_bins = [
     p'~/.cargo/bin',
@@ -787,9 +787,9 @@ scmd 1 2 cutme 3
 #['1', '2', '3']
 ```
 
-## Function as an alias for group of commands
+## Function as an alias for a group of commands
 
-Ordinarily "alias" word refers to a subprogram that has exit code and arguments for subprocess mode. In xonsh you can group commands and reuse it as Python functions or classes:
+Ordinarily, the "alias" word refers to a subprogram that has an exit code and arguments for subprocess mode. In xonsh you can group commands and reuse them as Python functions or classes:
 
 ```xsh
 def hello(name):
@@ -811,7 +811,7 @@ my.hello('Alex')
 
 ## Alias that returns command
 
-If you need to transform command use `@aliases.return_command`:
+If you need to transform command, use `@aliases.return_command`:
 
 ```xsh
 @aliases.register
@@ -837,7 +837,7 @@ def _vi(args):
 vi /etc/hosts
 ```
 
-Note! Using alias that returns command is much more preferable than callable alias if you need to just change the command. Callable alias is a complex process wrapper and in case of choice between return command alias and callable alias the right choice is the first one.
+Note! Using alias that returns a command is much more preferable than callable alias if you need to just change the command. Callable alias is a complex process wrapper and in case of choice between return command alias and callable alias, the right choice is the first one.
 
 ## [Callable aliases](https://xon.sh/tutorial.html#callable-aliases)
 
@@ -930,7 +930,7 @@ $(hunter)
 
 ### Command Decorators
 
-Builtin command decorators:
+Built-in command decorators:
 
 ```xsh
 $(@lines ls /)
@@ -1010,7 +1010,7 @@ path
 # Path('/tmp/hello/world/from/dir/hello')
 ```
 
-The best description of how string literlas is working is [in the table from tutorial](https://xon.sh/tutorial.html#advanced-string-literals).
+The best description of how string literals are working is [in the table from tutorial](https://xon.sh/tutorial.html#advanced-string-literals).
 
 A simple way to read and write the file content using Path string:
 
@@ -1072,7 +1072,7 @@ m!(if True:
     pass)
 # 'if True:\n    pass'
 ```
-Real life example:
+Real-life example:
 ```xsh
 from_json = lambda cmd: __import__("json").loads(evalx(f"$({cmd})"))
 o = from_json!(echo '{"a":1}')
@@ -1108,7 +1108,7 @@ echo! $USER
 
 ## [Macro block](https://xon.sh/tutorial_macros.html#context-manager-macros)
 
-### Builtin macro Block
+### Built-in macro Block
 ```python
 from xonsh.contexts import Block
 with! Block() as b:
@@ -1229,7 +1229,7 @@ Xontrib lists:
 * [Github repositories](https://github.com/search?q=xontrib-&type=repositories)
 * [awesome-xontribs](https://github.com/xonsh/awesome-xontribs)
 
-To install xontribs xonsh has [`xpip`](https://xon.sh/aliases.html?highlight=aliases#xpip) - a predefined alias pointing to the pip command associated with the Python executable running this xonsh. Using `xpip` is the right way to install xontrib to be confident that the xontrib will be installed in the right environment.
+To install xontribs, xonsh has [`xpip`](https://xon.sh/aliases.html?highlight=aliases#xpip) - a predefined alias pointing to the pip command associated with the Python executable running this xonsh. Using `xpip` is the right way to install xontrib to be confident that the xontrib will be installed in the right environment.
 
 If you want to create your own xontrib [using xontrib-template](https://github.com/xonsh/xontrib-template) is the best way:
 ```python
@@ -1243,7 +1243,7 @@ You can integrate python tools into xonsh context and environment using xontrib 
 
 # Xonsh CLI app
 
-To create full-featured xonsh app with CLI, debug and tests try [xonsh-awesome-cli-app](https://github.com/anki-code/xonsh-awesome-cli-app) and articles around [click](https://click.palletsprojects.com/en/8.1.x/), [rich](https://github.com/Textualize/rich), [typer](https://typer.tiangolo.com/), etc.
+To create full-featured xonsh app with CLI, debug and tests, try [xonsh-awesome-cli-app](https://github.com/anki-code/xonsh-awesome-cli-app) and articles around [click](https://click.palletsprojects.com/en/8.1.x/), [rich](https://github.com/Textualize/rich), [typer](https://typer.tiangolo.com/), etc.
 
 ### How to get the script path
 
@@ -1304,7 +1304,7 @@ There is a third-party history backend that's supplied in xontribs: [xontrib-his
 
 # [Interactive mode events](https://xon.sh/events.html)
 
-When you're in xonsh interactive mode you can register an event, i.e.:
+When you're in xonsh interactive mode, you can register an event, i.e.:
 
 ```python
 @events.on_chdir
@@ -1336,9 +1336,9 @@ json??
 
 Sometimes when you're using virtual environments you can forget about the current version and location of Python and try to import packages in xonsh resulting in a `ModuleNotFoundError` error. Often this means you installed the package in another environment and didn't realise it. Use `xcontext` to understand the environment and `xpip` to install packages in xonsh environment.
 
-### Shadowing of console tools or shell syntax with Python builtins
+### Shadowing of console tools or shell syntax with Python built-ins
 
-In case of name or syntax collision try to use aliases or [abbrevs](https://github.com/xonsh/xontrib-abbrevs) to resolve the conflict.
+In case of name or syntax collision, try to use aliases or [abbrevs](https://github.com/xonsh/xontrib-abbrevs) to resolve the conflict.
 
 The case with `id` or `zip`:
 
@@ -1416,7 +1416,7 @@ __xonsh__.commands_cache.predict_threadable(['ssh'])
 
 ### Frozen terminal in interactive tools
 
-If you run a console tool and get a frozen terminal (Ctrl+c, Ctrl+d is not working), this can be that the tool was interpreted as a threaded and capturable program but the tool actually has interactive elements that expect input from the user. There are bunch of workarounds:
+If you run a console tool and get a frozen terminal (Ctrl+c, Ctrl+d is not working), this can be that the tool was interpreted as a threaded and capturable program but the tool actually has interactive elements that expect input from the user. There are a bunch of workarounds:
 
 ```xsh
 @unthread ./tool.sh
@@ -1430,7 +1430,7 @@ $[./tool.sh]
 
 ### New python version
 
-Because of xonsh syntax was based on Python syntax you can face with parser issues if you install the new Python version and run xonsh. Check that you're specifying certain version of Python when you're using xonsh in your projects and there is no situation when python can be updated witout testing.
+Because xonsh syntax was based on Python syntax, you can face with parser issues if you install the new Python version and run xonsh. Check that you're specifying a certain version of Python when you're using xonsh in your projects and there is no situation when python can be updated without testing.
 
 # Tips and tricks
 
@@ -1469,7 +1469,7 @@ $A=1 $B=2 bash -c 'echo $A $B'
 
 ##### Triple quotes
 
-To avoid escape characters (i.e. `echo "\"hello\""`) and make strings more elegant use triple quotes:
+To avoid escape characters (i.e. `echo "\"hello\""`) and make strings more elegant, use triple quotes:
 
 ```xsh
 echo """{"hello":'world'}"""
@@ -1483,7 +1483,7 @@ echo """{"hello":'world'}"""
 echo @(f'Hello {$HOME}')  # xonsh >= 0.23.0
 # Hello /home/snail
 
-# But f-strings are working just fine by itself:
+# But f-strings are working just fine by themselves:
 echo f'Hello {$HOME}'  # xonsh >= 0.23.0
 # Hello /home/snail
 ```
@@ -1521,7 +1521,7 @@ answer = @.sqrt(len(@.snail))
 
 ### Check the command
 
-The `showcmd` builtin have `-e` argument that can uncover a command:
+The `showcmd` builtin has a `-e` argument that can uncover a command:
 ```xsh
 aliases['a'] = 'echo a'
 aliases['b'] = 'a b'
@@ -1560,7 +1560,7 @@ xonsh --save-origin-env  # Save current environment
 xonsh --load-origin-env
 # The xonsh session will be like it was when you did `xonsh --save-origin-env`.
 ```
-For example you have `project.xsh` in your `~/projects/myproject/` that full of settings for the project: env variables, virtual envs, aliases, prompt style, history file setting, etc. Use case:
+For example, you have `project.xsh` in your `~/projects/myproject/` that full of settings for the project: env variables, virtual envs, aliases, prompt style, history file setting, etc. Use case:
 ```xsh
 xonsh --save-origin-env
 # You're working in your general session.
@@ -1583,11 +1583,11 @@ $XONSH_PROMPT_NEXT_CMD_SUGGESTION = 'echo hello'
 
 ### Jump from aliases to CLI apps
 
-If you realize that your alias becomes the app it's time to look at [xonsh-awesome-cli-app](https://github.com/anki-code/xonsh-awesome-cli-app).
+If you realize that your alias becomes the app, it's time to look at [xonsh-awesome-cli-app](https://github.com/anki-code/xonsh-awesome-cli-app).
 
 ### Make interruption tolerant transactions
 
-When you have group of commands (transaction) it's good to use `DisableInterrupt` from [xontrib-macro](https://github.com/anki-code/xontrib-macro):
+When you have a group of commands (transaction), it's good to use `DisableInterrupt` from [xontrib-macro](https://github.com/anki-code/xontrib-macro):
 
 ```xsh
 echo start
@@ -1838,7 +1838,7 @@ with @.env.swap(PGPASSWORD=@.imp.getpass.getpass('pgpass:')):
 
 ### Ask to input argument and with autocomplete
 
-Ask simple input:
+Ask for simple input:
 ```xsh
 echo @(input('Text: '))
 # Text: hello
@@ -1930,7 +1930,7 @@ xonsh-no-env
 
 ### Run pure xonsh engine
 
-Basically xonsh session loads RC files, inherit environment, uses dynamic colors, git callbacks in prompt, saves commands to history and more. Most of this features are disabled in not interactive mode (`xonsh -c 'echo 1'`). But in some cases you can want to rid of all features to reduce overhead on running completely. Here is the path: 
+Basically xonsh session loads RC files, inherits environment, uses dynamic colors, git callbacks in prompt, saves commands to history and more. Most of these features are disabled in non-interactive mode (`xonsh -c 'echo 1'`). But in some cases you can want to rid of all features to reduce overhead on running completely. Here is the path: 
 
 ```xsh
 xonsh --no-rc --no-env --shell-type readline \
@@ -1983,11 +1983,11 @@ exit
 
 ### Using xonsh wherever you go through the SSH
 
-You've stuffed your command shell with aliases, tools, and colors but you lose it all when using ssh. The mission of the [xxh project](https://github.com/xxh/xxh) is to bring your favorite shell wherever you go through ssh without root access or system installations.
+You've stuffed your command shell with aliases, tools, and colors but you lose it all when using SSH. The mission of the [xxh project](https://github.com/xxh/xxh) is to bring your favorite shell wherever you go through ssh without root access or system installations.
 
 ### How to modify a command before execution?
 
-To change the command between pressing enter and execution there is the [on_transform_command](https://xon.sh/events.html#on-transform-command) event:
+To change the command between pressing Enter and execution, there is the [on_transform_command](https://xon.sh/events.html#on-transform-command) event:
 
 ```python
 xpip install lolcat
@@ -2007,7 +2007,7 @@ echo 123456789 # <Enter>
 # Execution: echo 123456789 | lolcat
 ```
 
-### Comma separated thousands in output (custom formatter)
+### Comma-separated thousands in output (custom formatter)
 
 Here is a snippet from [@maxwellfire](https://github.com/maxwellfire):
 
@@ -2046,7 +2046,7 @@ pwd
 
 ### Juggling of exit code using python substitution
 
-cd into a directory and, if the count of files is less then 100, run `ls`:
+cd into a directory and, if the count of files is less than 100, run `ls`:
 
 ```xsh
 aliases['cdls'] = "cd @($arg0) && @(lambda: 1 if len(g`./*`) > 100 else 0) && ls"
@@ -2077,7 +2077,7 @@ Nice combination with [xontrib-cmd-durations](https://github.com/jnoortheen/xont
 
 ### Do asynchronous task in interactive prompt
 
-For example you can continuously [pulling history from other sessions](https://github.com/xonsh/xonsh/issues/1467#issuecomment-2180645180) or just run this in xonsh to print every second:
+For example, you can continuously [pulling history from other sessions](https://github.com/xonsh/xonsh/issues/1467#issuecomment-2180645180) or just run this in xonsh to print every second:
 
 ```xsh
 $SHELL_TYPE
@@ -2130,7 +2130,7 @@ Or try [xunter](https://github.com/anki-code/xunter) for tracing and profiling.
 
 Read [Bash to Xonsh Translation Guide](https://xon.sh/bash_to_xsh.html), run `bash -c! echo 123` or install [xontrib-sh](https://github.com/anki-code/xontrib-sh).
 
-### Using env variables with with inline ExecAlias
+### Using env variables with inline ExecAlias
 
 `man` case:
 ```xsh
@@ -2192,7 +2192,7 @@ First of all we recommend using [WSL 2](https://learn.microsoft.com/en-us/window
 
 If you want to use xonsh in a Windows environment:
 * Install [Windows Terminal](https://github.com/microsoft/terminal) - the modern terminal emulator for Windows.
-* Choose your GNU-like tools (i.e. `echo`, `cat`, `pwd`,`ls`):
+* Choose your GNU-like tools (i.e. `echo`, `cat`, `pwd`, `ls`):
   * [MSYS2](https://www.msys2.org/)
   * [xontrib coreutils](https://xon.sh/api/_autosummary/xontribs/xontrib.coreutils.html#module-xontrib.coreutils)
   * [cmdix](https://github.com/jaraco/cmdix)
@@ -2201,8 +2201,8 @@ If you want to use xonsh in a Windows environment:
 
 ## Known issues with Windows
 
-* The `echo` command is the most insidious thing in Windows. It can be implemented as `cmd.exe /c echo` or `echo.exe` from MSYS2 and every implementation has it's own [issues](https://github.com/xonsh/xonsh/issues/6175).
-* Some things is working slow on Windows e.g. there is [xontrib-pygitstatus](https://github.com/Spitfire1900/xontrib-pygitstatus) that was build to show git status faster on Windows.
+* The `echo` command is the most insidious thing in Windows. It can be implemented as `cmd.exe /c echo` or `echo.exe` from MSYS2 and every implementation has its own [issues](https://github.com/xonsh/xonsh/issues/6175).
+* Some things are working slow on Windows e.g. there is [xontrib-pygitstatus](https://github.com/Spitfire1900/xontrib-pygitstatus) that was built to show git status faster on Windows.
 
 # Answers to the holy war questions
 
@@ -2226,7 +2226,7 @@ Moved to [xonsh-developer-toolkit](https://github.com/anki-code/xonsh-developer-
 
 Thank you for reading! This cheatsheet is just the tip of the iceberg of the xonsh shell; you can find more in the [official documentation](https://xon.sh/contents.html#guides).
 
-Also you can install the cheatsheet xontrib:
+Also, you can install the cheatsheet xontrib:
 ```python
 xpip install xontrib-cheatsheet
 xontrib load cheatsheet
